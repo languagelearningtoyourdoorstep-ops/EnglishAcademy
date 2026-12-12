@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WSOLA Language Lab</title>
+<meta name="claude:search" content="A language-learning app for Arabic-speaking students studying English. It has a placement test, vocabulary flashcards with Arabic translations, reading comprehension passages and grammar exercises, with progress and streak tracking. The interface can switch between English and Arabic. Similar to Duolingo or a classroom practice tool.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#667085;--ac:#2f6fed;--ok:#1a9a5b;--no:#d6453d;--bd:#e3e6ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151c;--card:#1b2030;--tx:#eef1f7;--mu:#9aa3b5;--ac:#6b9bff;--ok:#38c98a;--no:#ff7a70;--bd:#2b3248}}
+:root[data-theme="dark"]{--bg:#12151c;--card:#1b2030;--tx:#eef1f7;--mu:#9aa3b5;--ac:#6b9bff;--ok:#38c98a;--no:#ff7a70;--bd:#2b3248}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 16px 90px}
+h1{font-size:22px;margin:0}h2{font-size:18px;margin:16px 0 8px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:12px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mu{color:var(--mu);font-size:14px}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:10px 14px}
+button.p{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+.opt{display:block;width:100%;text-align:start;margin:8px 0}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 15%,var(--card))}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;border-radius:0;background:none;padding:12px 4px;font-size:14px}
+nav button.on{color:var(--ac);font-weight:700}
+input{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+.bar{height:8px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.fc{text-align:center;padding:36px 16px;min-height:170px}
+.fc b{font-size:30px}.ar{font-size:26px}
+.row{display:flex;gap:8px;margin-top:12px}.row button{flex:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.stats b{font-size:22px;display:block}
+.passage{line-height:1.7}
+body{background:linear-gradient(160deg,#ffe3f0 0%,#e3f0ff 50%,#e6ffe9 100%) fixed}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:linear-gradient(160deg,#2a1530 0%,#14223d 50%,#112b25 100%) fixed}}
+:root[data-theme="dark"] body{background:linear-gradient(160deg,#2a1530 0%,#14223d 50%,#112b25 100%) fixed}
+h1{background:linear-gradient(90deg,#ff5f6d,#ffa63d,#7b5cff);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.card{border-top:4px solid #7b5cff}
+.card:nth-of-type(2n){border-top-color:#ff8a3d}.card:nth-of-type(3n){border-top-color:#12b5a0}
+button.p{background:linear-gradient(135deg,#7b5cff,#ff5f9e);border:0;box-shadow:0 3px 10px rgba(123,92,255,.35)}
+.stats div:nth-child(1) b{color:#7b5cff}.stats div:nth-child(2) b{color:#ff8a3d}.stats div:nth-child(3) b{color:#ff4d6d}
+.bar i{background:linear-gradient(90deg,#34c759,#0ab3d9,#7b5cff)}
+.opt:nth-of-type(4n+1){border-inline-start:6px solid #34c759}.opt:nth-of-type(4n+2){border-inline-start:6px solid #ff9f0a}.opt:nth-of-type(4n+3){border-inline-start:6px solid #9b5cff}.opt:nth-of-type(4n){border-inline-start:6px solid #0ab3d9}
+.fc{background:linear-gradient(145deg,color-mix(in srgb,#ffb84d 30%,var(--card)),color-mix(in srgb,#ff6fa5 30%,var(--card)))}
+.fc div:first-child{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
+nav button.on{background:color-mix(in srgb,currentColor 12%,transparent)}
+nav button:nth-child(1).on{color:#2f6fed}nav button:nth-child(2).on{color:#ff8a3d}nav button:nth-child(3).on{color:#12b5a0}nav button:nth-child(4).on{color:#9b5cff}nav button:nth-child(5).on{color:#ff4d6d}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:start;white-space:nowrap}select{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+#ms{position:fixed;right:12px;bottom:calc(126px + env(safe-area-inset-bottom,0px));border-radius:20px;height:36px;padding:0 12px;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:5}
+#mb{position:fixed;right:12px;bottom:calc(70px + env(safe-area-inset-bottom,0px));border-radius:50%;width:48px;height:48px;padding:0;font-size:22px;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:5}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<main id="app"></main>
+<button id="ms" onclick="nextStyle()">Upbeat</button>
+<nav id="nav"></nav>
+<button id="mb" onclick="toggleMusic()" aria-label="Music">🎵</button>
+<script>
+const KEY="englishAcademy.v1";
+let S={name:"",lang:"en",level:null,xp:0,streak:0,last:"",known:{},done:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}sync()};
+function sync(){if(!DB||!UID||!S.code||!S.name)return;clearTimeout(sync.t);sync.t=setTimeout(()=>{DB.doc("results/"+UID).set({name:S.name,code:S.code,level:S.level===null?-1:S.level,xp:S.xp,streak:S.streak,known:Object.values(S.known).filter(v=>v>=2).length,at:Date.now()}).catch(()=>{})},800)}
+const L=["Beginner","Intermediate","Advanced"];
+const LAR=["مبتدئ","متوسط","متقدم"];
+const T={
+home:["Home","الرئيسية"],code:["Class code (optional)","رمز الصف (اختياري)"],teach:["Teacher","المعلم"],join:["Join class","انضم للصف"],words:["Words","المفردات"],read:["Reading","القراءة"],gram:["Grammar","القواعد"],
+welcome:["Welcome","مرحبًا"],name:["Your name","اسمك"],start:["Start","ابدأ"],place:["Placement test","اختبار تحديد المستوى"],
+level:["Level","المستوى"],xp:["Points","النقاط"],streak:["Day streak","أيام متتالية"],known:["Words known","كلمات معروفة"],
+flip:["Tap to see the meaning","اضغط لرؤية المعنى"],knew:["I knew it","عرفتها"],again:["Practice again","أعد التدريب"],
+next:["Next","التالي"],score:["Score","النتيجة"],finish:["Finish","إنهاء"],retake:["Retake placement test","أعد اختبار المستوى"],
+suggest:["Your level","مستواك"],reset:["Reset progress","مسح التقدم"],take:["Take the placement test to find your level.","ابدأ باختبار تحديد المستوى لمعرفة مستواك."],
+pick:["Choose a level","اختر المستوى"],passage:["Read the passage, then answer.","اقرأ النص ثم أجب."],q:["Question","سؤال"],done:["Done!","أحسنت!"]};
+const t=k=>T[k][S.lang=="ar"?1:0];
+const lv=i=>S.lang=="ar"?LAR[i]:L[i];
+
+const PLACE=[
+["She ___ a student.",["am","is","are","be"],1],
+["I ___ breakfast every morning.",["has","have","having","am have"],1],
+["What does “big” mean?",["small","large","fast","cold"],1],
+["Yesterday we ___ to the park.",["go","goes","went","going"],2],
+["There ___ many people at the party.",["was","were","is","be"],1],
+["If it rains, I ___ at home.",["stay","stayed","will stay","staying"],2],
+["He has lived here ___ 2015.",["for","since","from","during"],1],
+["The book ___ by a famous author.",["wrote","was written","is writing","has wrote"],1],
+["She suggested ___ earlier.",["to leave","leave","leaving","left"],2],
+["Had I known, I ___ differently.",["would act","will act","would have acted","acted"],2]];
+
+const VOC=[
+[["apple","تفاحة","I eat an apple every day."],["house","منزل","My house is near the school."],["happy","سعيد","She is happy today."],["water","ماء","Please drink more water."],["friend","صديق","He is my best friend."],["book","كتاب","I read a book at night."]],
+[["achieve","يحقق","She worked hard to achieve her goal."],["borrow","يستعير","May I borrow your pen?"],["crowded","مزدحم","The market was crowded."],["improve","يحسّن","I want to improve my English."],["decide","يقرر","We need to decide today."],["journey","رحلة","The journey took three hours."]],
+[["reluctant","متردد","He was reluctant to speak."],["inevitable","حتمي","Change is inevitable."],["thrive","يزدهر","Plants thrive in sunlight."],["ambiguous","غامض","The answer was ambiguous."],["scarce","شحيح","Water is scarce in the desert."],["persuade","يقنع","She tried to persuade me."]]];
+
+const EMO={apple:"🍎",house:"🏠",happy:"😊",water:"💧",friend:"🤝",book:"📖",achieve:"🏆",borrow:"🤲",crowded:"👥",improve:"📈",decide:"🤔",journey:"🧳",reluctant:"😟",inevitable:"⏳",thrive:"🌱",ambiguous:"❓",scarce:"🏜️",persuade:"🗣️"};
+const READ=[
+{t:"My Day",p:"Sara gets up at seven o’clock. She eats breakfast with her family and goes to school by bus. After school she does her homework and plays with her cat.",qs:[["How does Sara go to school?",["By car","By bus","On foot"],1],["What does she play with?",["A dog","A ball","Her cat"],2]]},
+{t:"The Library",p:"The city library opened a new children’s section last month. It has comfortable chairs, colorful books and weekly story hours. Many parents say their children now enjoy reading more than before.",qs:[["What is new at the library?",["A café","A children’s section","A parking lot"],1],["What do parents say?",["Children read more happily","Books are too expensive","The chairs are old"],0]]},
+{t:"Sleep and Learning",p:"Researchers have found that sleep plays a crucial role in memory. During deep sleep, the brain strengthens what we learned during the day. Consequently, students who sleep poorly often struggle to retain information, however much they study.",qs:[["What does the brain do during deep sleep?",["Forgets facts","Strengthens memories","Stops working"],1],["What is the main idea?",["Studying is useless","Sleep supports learning","Memory cannot improve"],1]]}];
+
+const GRAM=[
+[["They ___ playing football now.",["is","are","am"],1,"Use “are” with “they”."],["I have two ___.",["brother","brothers","brothers’"],1,"Plural noun after “two”."],["He ___ tea every morning.",["drink","drinks","drinking"],1,"He/She/It + verb with -s."]],
+[["I ___ my homework before dinner yesterday.",["finish","finished","have finished"],1,"Past simple for a finished past action."],["She is ___ than her sister.",["tall","taller","tallest"],1,"Comparative form with “than”."],["You ___ wear a seat belt. It is the law.",["must","might","may"],0,"“Must” shows obligation."]],
+[["I wish I ___ more time.",["have","had","would have"],1,"Use past simple after “wish” for present wishes."],["The report ___ by the time we arrived.",["finished","had been finished","was finishing"],1,"Past perfect passive: an earlier completed action."],["Not only ___ late, but he forgot the files.",["he was","was he","he is"],1,"Inversion after “Not only”."]]];
+
+const LESS=[
+{t:"Be, Present Simple & Plurals",r:[
+["Use am / is / are with a subject. I am, he/she/it is, we/you/they are.","She is a student.","في الإنجليزية لا بد من فعل (is/am/are) في الجملة، بينما نقول بالعربية «هي طالبة»."],
+["Present simple: add -s to the verb with he / she / it.","He drinks tea every morning.","أضف s للفعل مع he و she و it فقط."],
+["Plural nouns usually add -s.","one book → two books","بعد الأرقام الأكبر من واحد نستخدم الجمع."]]},
+{t:"Past Simple, Comparatives & Must",r:[
+["Past simple: add -ed to regular verbs. Irregular verbs change (go → went).","I finished my homework yesterday.","الفعل لا يتغير حسب الضمير في الماضي: I/he/they finished."],
+["Comparatives: short adjective + -er + than.","She is taller than her sister.","نضيف er للصفة القصيرة ثم نستخدم than بمعنى «من»."],
+["Must shows a strong obligation. Use the base verb after it.","You must wear a seat belt.","بعد must نستخدم الفعل بدون to وبدون s."]]},
+{t:"Wish, Past Perfect Passive & Inversion",r:[
+["Wish + past simple talks about an unreal present.","I wish I had more time.","نستخدم الماضي للتعبير عن أمنية في الحاضر."],
+["Past perfect passive: had been + past participle. It shows an action finished before another past action.","The report had been finished by the time we arrived.","يدل على حدث انتهى قبل حدث آخر في الماضي."],
+["After Not only, Never, Rarely: put the auxiliary before the subject.","Not only was he late, but he forgot the files.","نعكس ترتيب الفعل المساعد والفاعل بعد هذه العبارات."]]}];
+function startGram(){st.i=0;gram()}
+window.startGram=startGram;
+let tab="home",st={};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+function touch(){const d=new Date().toDateString();if(S.last!==d){const y=new Date(Date.now()-864e5).toDateString();S.streak=S.last===y?S.streak+1:1;S.last=d}}
+function add(n){S.xp+=n;touch();save()}
+
+function draw(){
+  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=="ar"?"rtl":"ltr";
+  const n=$("#nav");
+  if(tab=="login"){n.innerHTML="";return loginPage()}
+  if(!S.name&&!TEACH){n.innerHTML="";return welcome()}
+  n.innerHTML=[["home","🏠"],["words","🔤"],["read","📖"],["gram","✏️"]].concat(TEACH?[["teach","👩‍🏫"]]:[]).map(([k,i])=>`<button class="${tab==k?"on":""}" onclick="go('${k}')">${i}<br>${t(k)}</button>`).join("");
+  ({home,words,read,gram,place,teach})[tab]();
+}
+function go(k){if(unsub){unsub();unsub=null}tab=k;st={};draw();scrollTo(0,0)}
+function langBtn(){return `<button onclick="toggleLang()">${S.lang=="ar"?"English":"العربية"}</button>`}
+
+function welcome(){
+  $("#app").innerHTML=`<div class="top"><h1>WSOLA Language Lab</h1>${langBtn()}</div>
+  <div class="card"><h2>${t("welcome")}</h2><input id="nm" placeholder="${t("name")}" maxlength="40"><input id="cc" placeholder="${t("code")}" maxlength="20" style="margin-top:8px"><div class="row"><button class="p" onclick="enroll()">${t("start")}</button></div></div><p class="mu"><a href="#" onclick="go('login');return false">Teacher login</a></p>`;
+}
+function enroll(){const v=$("#nm").value.trim();if(!v)return;S.name=v;S.code=$("#cc").value.trim().toUpperCase().slice(0,20);save();tab="place";st={};draw()}
+
+function home(){
+  const known=Object.values(S.known).filter(v=>v>=2).length;
+  $("#app").innerHTML=`<div class="top"><h1>${t("welcome")}, ${esc(S.name)}</h1>${langBtn()}</div>
+  <div class="card stats"><div><b>${S.level===null?"–":lv(S.level)}</b><span class="mu">${t("level")}</span></div><div><b>${S.xp}</b><span class="mu">${t("xp")}</span></div><div><b>${S.streak}</b><span class="mu">${t("streak")}</span></div></div>
+  ${S.code?`<p class="mu">${t("code")}: <b>${esc(S.code)}</b></p>`:`<div class="card"><input id="jc" placeholder="${t("code")}" maxlength="20"><div class="row"><button onclick="joinClass()">${t("join")}</button></div></div>`}<div class="card"><b>${t("known")}: ${known}</b><div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,known/18*100)}%"></i></div></div>
+  ${S.level===null?`<div class="card"><p>${t("take")}</p><button class="p" onclick="go('place')">${t("place")}</button></div>`:`<div class="row"><button onclick="go('place')">${t("retake")}</button></div>`}
+  <p class="mu"><a href="#" onclick="resetAll();return false">${t("reset")}</a> · <a href="#" onclick="go('login');return false">Teacher login</a></p>`;
+}
+
+function place(){
+  if(st.i===undefined){st={i:0,sc:0}}
+  if(st.i>=PLACE.length){
+    S.level=st.sc<=3?0:st.sc<=7?1:2;add(st.sc*2);
+    $("#app").innerHTML=`<div class="card" style="text-align:center"><h2>${t("suggest")}</h2><b style="font-size:30px">${lv(S.level)}</b><p>${t("score")}: ${st.sc}/${PLACE.length}</p><button class="p" onclick="go('home')">${t("done")}</button></div>`;return}
+  quizQ($("#app"),PLACE[st.i],st.i,PLACE.length,t("place"),ok=>{if(ok)st.sc++;st.i++;place()});
+}
+
+function quizQ(el,q,i,tot,title,cb){
+  el.innerHTML=`<h1>${title}</h1><div class="bar" style="margin:10px 0"><i style="width:${i/tot*100}%"></i></div>
+  <div class="card"><div class="mu">${t("q")} ${i+1}/${tot}</div><p dir="ltr"><b>${esc(q[0])}</b></p>
+  ${q[1].map((o,j)=>`<button class="opt" dir="ltr" data-j="${j}">${esc(o)}</button>`).join("")}
+  <div id="fb" class="mu" dir="ltr"></div><div class="row" id="nx"></div></div>`;
+  el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const j=+b.dataset.j,ok=j==q[2];
+    el.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.j==q[2])x.classList.add("ok")});
+    if(!ok)b.classList.add("no");
+    if(q[3])$("#fb").textContent=q[3];
+    $("#nx").innerHTML=`<button class="p">${t("next")}</button>`;$("#nx button").onclick=()=>cb(ok);
+  });
+}
+
+function words(){
+  if(st.lv===undefined){
+    $("#app").innerHTML=`<h1>${t("words")}</h1><div class="card"><h2>${t("pick")}</h2>${L.map((_,i)=>`<button class="opt" onclick="pick('words',${i})">${lv(i)}${S.level===i?" ⭐":""}</button>`).join("")}</div>`;return}
+  const list=VOC[st.lv];
+  if(st.i>=list.length){add(10);$("#app").innerHTML=`<div class="card" style="text-align:center"><h2>${t("done")}</h2><div class="row"><button class="p" onclick="go('words')">${t("words")}</button></div></div>`;return}
+  const w=list[st.i],k=st.lv+"-"+w[0];
+  $("#app").innerHTML=`<h1>${t("words")} · ${lv(st.lv)}</h1><div class="bar" style="margin:10px 0"><i style="width:${st.i/list.length*100}%"></i></div>
+  <div class="card fc" onclick="flip()" dir="ltr"><div style="font-size:64px;line-height:1.2">${EMO[w[0]]||""}</div>${st.f?`<div class="ar" dir="rtl">${w[1]}</div><p class="mu">${esc(w[2])}</p><b>${w[0]}</b>`:`<b>${w[0]}</b><p class="mu" dir="auto">${t("flip")}</p>`}</div>
+  ${st.f?`<div class="row"><button onclick="mark('${k}',0)">${t("again")}</button><button class="p" onclick="mark('${k}',1)">${t("knew")}</button></div>`:""}`;
+}
+function mark(k,ok){S.known[k]=ok?(S.known[k]||0)+1:0;add(ok?2:0);st.i++;st.f=0;words()}
+
+const MU={on:false,off:false,ctx:null,i:0,tm:null,
+ mel:[523,659,784,659,880,784,659,587,523,587,659,784,659,587,523,0],
+ bass:[131,110,87,98],
+ note(f,d,v,type){const c=this.ctx,o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+d+0.05)},
+ step(){const k=this.i++%16,f=this.mel[k];if(f)this.note(f,0.5,0.04,"triangle");if(k%4==0)this.note(this.bass[k/4],1.4,0.06,"sine")},
+ start(){try{this.ctx=this.ctx||new(window.AudioContext||window.webkitAudioContext)();this.ctx.resume();clearInterval(this.tm);this.tm=setInterval(()=>this.step(),420);this.on=true;this.off=false}catch(e){}},
+ stop(){clearInterval(this.tm);this.on=false;this.off=true}};
+function syncMb(){const b=document.querySelector("#mb");if(b)b.textContent=MU.on?"🔊":"🔇"}
+function toggleMusic(){MU.on?MU.stop():MU.start();syncMb()}
+window.toggleMusic=toggleMusic;
+const CH=[{b:130.8,n:[261.6,329.6,392]},{b:98,n:[196,246.9,293.7]},{b:110,n:[220,261.6,329.6]},{b:87.3,n:[174.6,220,261.6]}];
+Object.assign(MU,{sty:"up",ST:{up:["Upbeat",118],chill:["Chill",84],go:["Energetic",132]},
+ out(){return this.mg||this.ctx.destination},
+ note(f,d,v,type){const c=this.ctx,o=c.createOscillator(),g=c.createGain(),t=c.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(this.out());o.start(t);o.stop(t+d+0.05)},
+ nz(d,v,hp){const c=this.ctx,t=c.currentTime,b=c.createBuffer(1,Math.ceil(c.sampleRate*d),c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type="highpass";f.frequency.value=hp;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(0.0001,t+d);s.connect(f);f.connect(g);g.connect(this.out());s.start(t)},
+ kick(v){const c=this.ctx,t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(45,t+0.12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.2);o.connect(g);g.connect(this.out());o.start(t);o.stop(t+0.25)},
+ step(){const k=this.i++,s=k%16,ch=CH[(k>>4)%4],y=this.sty;
+  if(y=="up"){if(s%4==0)this.kick(.3);if(s==4||s==12)this.nz(.12,.12,1500);if(s%4==2)this.nz(.04,.05,7000);if(s%2==0)this.note(ch.b,.22,.1,"triangle");if(s==0)ch.n.forEach(f=>this.note(f,1.8,.025,"sine"));const m=[0,3,6,8,10,12,14],q=m.indexOf(s);if(q>=0)this.note(ch.n[[0,1,2,1,2,1,0][q]]*2,.3,.05,"triangle")}
+  else if(y=="chill"){if(s==0||s==10)this.kick(.2);if(s==8)this.nz(.15,.07,1200);if(s%4==2)this.nz(.03,.03,8000);if(s%8==0)this.note(ch.b,1.2,.1,"sine");if(s==0||s==8)ch.n.forEach(f=>this.note(f,2.2,.03,"sine"));if([0,6,10,13].includes(s))this.note(ch.n[(s*5)%3]*2,.6,.04,"sine")}
+  else{if(s%4==0)this.kick(.35);if(s==4||s==12)this.nz(.12,.14,1500);this.nz(.03,.04,8000);if(s%2==0)this.note(ch.b,.15,.06,"square");this.note(ch.n[s%3]*2,.12,.03,"triangle");if(s==0)ch.n.forEach(f=>this.note(f,1.2,.02,"sine"))}},
+ start(){try{const A=window.AudioContext||window.webkitAudioContext;this.ctx=this.ctx||new A();this.ctx.resume();if(!this.mg){this.mg=this.ctx.createGain();this.mg.gain.value=.8;this.mg.connect(this.ctx.destination)}clearInterval(this.tm);this.tm=setInterval(()=>this.step(),60000/this.ST[this.sty][1]/4);this.on=true;this.off=false}catch(e){}}});
+function syncMb(){const b=document.querySelector("#mb"),m=document.querySelector("#ms");if(b)b.textContent=MU.on?"🔊":"🔇";if(m)m.textContent="🎵 "+MU.ST[MU.sty][0]}
+function nextStyle(){const k=Object.keys(MU.ST);MU.sty=k[(k.indexOf(MU.sty)+1)%k.length];MU.i=0;if(!MU.on)MU.off=false;MU.start();syncMb()}
+window.nextStyle=nextStyle;syncMb();
+function pick(f,i){if(f=="words"&&!MU.on&&!MU.off)MU.start();syncMb();st=f=="words"?{lv:i,i:0,f:0}:f=="read"?{lv:i,i:-1,sc:0}:{lv:i,i:-1,sc:0};({words,read,gram})[f]();scrollTo(0,0)}
+function flip(){st.f=1;words()}
+function startRead(){st.i=0;read()}
+function toggleLang(){S.lang=S.lang=="ar"?"en":"ar";save();draw()}
+function resetAll(){S={name:"",lang:S.lang,level:null,xp:0,streak:0,last:"",known:{},done:{}};save();tab="home";st={};draw()}
+Object.assign(window,{go,enroll,mark,pick,flip,startRead,toggleLang,resetAll});
+window.onerror=(m)=>{const a=document.querySelector("#app");if(a)a.insertAdjacentHTML("beforeend","<p class='mu'>Error: "+m+"</p>")};
+function read(){
+  if(st.lv===undefined){
+    $("#app").innerHTML=`<h1>${t("read")}</h1><div class="card"><h2>${t("pick")}</h2>${L.map((_,i)=>`<button class="opt" onclick="pick('read',${i})">${lv(i)}${S.level===i?" ⭐":""}</button>`).join("")}</div>`;return}
+  const r=READ[st.lv];
+  if(st.i<0){$("#app").innerHTML=`<h1>${r.t}</h1><div class="card passage" dir="ltr"><p>${r.p}</p><p class="mu" dir="auto">${t("passage")}</p><button class="p" onclick="startRead()">${t("start")}</button></div>`;return}
+  if(st.i>=r.qs.length){add(st.sc*5);$("#app").innerHTML=`<div class="card" style="text-align:center"><h2>${t("done")}</h2><p>${t("score")}: ${st.sc}/${r.qs.length}</p><button class="p" onclick="go('read')">${t("read")}</button></div>`;return}
+  quizQ($("#app"),r.qs[st.i],st.i,r.qs.length,r.t,ok=>{if(ok)st.sc++;st.i++;read()});
+}
+
+function gram(){
+  if(st.lv===undefined){
+    $("#app").innerHTML=`<h1>${t("gram")}</h1><div class="card"><h2>${t("pick")}</h2>${L.map((_,i)=>`<button class="opt" onclick="pick('gram',${i})">${lv(i)}${S.level===i?" ⭐":""}</button>`).join("")}</div>`;return}
+  const g=GRAM[st.lv];
+  if(st.i<0){const l=LESS[st.lv];$("#app").innerHTML=`<h1>${l.t}</h1>${l.r.map(x=>`<div class="card"><p dir="ltr"><b>${x[0]}</b></p><p dir="ltr" style="color:var(--ac)">${x[1]}</p><p dir="rtl" class="mu">${x[2]}</p></div>`).join("")}<div class="row"><button class="p" onclick="startGram()">${S.lang=="ar"?"ابدأ التمارين":"Start exercises"}</button></div>`;return}
+  if(st.i>=g.length){add(st.sc*5);$("#app").innerHTML=`<div class="card" style="text-align:center"><h2>${t("done")}</h2><p>${t("score")}: ${st.sc}/${g.length}</p><button class="p" onclick="go('gram')">${t("gram")}</button></div>`;return}
+  quizQ($("#app"),g[st.i],st.i,g.length,t("gram")+" · "+lv(st.lv),ok=>{if(ok)st.sc++;st.i++;gram()});
+}
+function joinClass(){const v=$("#jc").value.trim().toUpperCase();if(!v)return;S.code=v;save();draw()}
+function teach(){
+  if(unsub){unsub();unsub=null}
+  const a=$("#app");a.innerHTML=`<h1>Teacher dashboard</h1><div class="row" style="margin:0 0 8px"><button onclick="logout()">Sign out</button></div><div class="card" style="text-align:center"><b>Student QR code</b><p class="mu">Students scan this to open the app, then enter your class code.</p><div id="qr" style="background:#fff;display:inline-block;padding:12px;border-radius:8px"></div><p class="mu" style="word-break:break-all">${location.href.split("#")[0]}</p></div><div id="tb" class="card mu">Loading…</div>`;
+  try{new QRCode($("#qr"),{text:location.href.split("#")[0],width:220,height:220,colorDark:"#000000",colorLight:"#ffffff"})}catch(e){$("#qr").textContent="QR code could not load."}
+  if(!DB){$("#tb").textContent="Shared data is not available here.";return}
+  const tb=$("#tb");
+  unsub=DB.collection("results").onSnapshot(q=>{R=q.docs.map(d=>d.data());renderT()},e=>{tb.textContent="Could not load results: "+(e&&e.message||"error")});
+}
+function renderT(){
+  const tb=$("#tb");if(!tb)return;tb.className="card";
+  const q=s=>esc(s).replace(/"/g,"&quot;"),codes=[...new Set(R.map(r=>r.code))].sort(),f=st.code||"";
+  const rows=R.filter(r=>!f||r.code==f).sort((x,y)=>y.at-x.at);
+  tb.innerHTML=`<select id="cf"><option value="">All classes</option>${codes.map(c=>`<option value="${q(c)}"${c==f?" selected":""}>${esc(c)}</option>`).join("")}</select> <span class="mu">${rows.length} students</span>
+  <div class="tw" style="margin-top:10px"><table><tr><th>Name</th><th>Class</th><th>Level</th><th>Points</th><th>Streak</th><th>Words</th><th>Last active</th></tr>${rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.code)}</td><td>${r.level<0?"–":L[r.level]}</td><td>${+r.xp||0}</td><td>${+r.streak||0}</td><td>${+r.known||0}</td><td>${new Date(r.at).toLocaleDateString()}</td></tr>`).join("")}</table></div>${rows.length?"":"<p class='mu'>No students yet. Share the class code with them.</p>"}`;
+  $("#cf").onchange=e=>{st.code=e.target.value;renderT()};
+}
+window.joinClass=joinClass;
+let DB=null,UID=null,TEACH=false,unsub=null,R=[];
+draw();
+const CFG={apiKey:"AIzaSyB4zXs5EjWIt2bDRfQjHQFrXvJRvA7dnAE",authDomain:"wsola-language-lab.firebaseapp.com",projectId:"wsola-language-lab",storageBucket:"wsola-language-lab.firebasestorage.app",messagingSenderId:"858678160186",appId:"1:858678160186:web:b7e2fbd03cc14a1e82fe03"};
+const TEACHER_EMAIL="languagelearningtoyourdoorstep@gmail.com";let FB=null;
+function loginPage(){$("#app").innerHTML=`<h1>Teacher login</h1><div class="card"><input id="le" type="email" placeholder="Email" autocomplete="username"><input id="lp" type="password" placeholder="Password" style="margin-top:8px" autocomplete="current-password"><p id="lm" class="mu"></p><div class="row"><button onclick="go('home')">Back</button><button class="p" onclick="doLogin()">Sign in</button></div></div>`}
+function doLogin(){if(!FB){$("#lm").textContent="Online database not available.";return}const e=$("#le").value.trim(),p=$("#lp").value;$("#lm").textContent="...";FB.auth.signInWithEmailAndPassword(e,p).then(()=>{TEACH=e.toLowerCase()==TEACHER_EMAIL;tab=TEACH?"teach":"home";st={};draw()}).catch(x=>{$("#lm").textContent="Sign-in failed: "+(x.code||x.message)})}
+function logout(){if(unsub){unsub();unsub=null}FB&&FB.auth.signOut().then(()=>{TEACH=false;go("home")})}
+try{firebase.initializeApp(CFG);FB={auth:firebase.auth()};DB=firebase.firestore();
+FB.auth.onAuthStateChanged(u=>{if(!u){FB.auth.signInAnonymously().catch(()=>{});return}UID=u.uid;TEACH=!!(u.email&&u.email.toLowerCase()==TEACHER_EMAIL);if(tab!="login"&&tab!="teach"){draw()}sync()})}catch(e){}
+</script>
+</body>
+</html>
